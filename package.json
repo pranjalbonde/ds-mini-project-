@@ -1,0 +1,1 @@
+{"name":"somaiyasat-radio-traffic-control","version":"1.0.0","description":"Ground-segment radio traffic control for SomaiyaSat, built on hand-written data structures","main":"server.js","scripts":{"start":"node server.js"}}
