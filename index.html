@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SomaiyaSat Radio Traffic Control</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div><h1>SomaiyaSat Radio Traffic Control</h1><p>Ground segment for the PocketQube mission: one radio link shared by TT&amp;C, SSTV, Codec2 and M17.</p></div><div id="pills"></div></header>
+<main>
+<section class="wide"><h2>Pass control</h2><p class="mu">Packets are ranked by priority, fed through six RF slots, and sent only while the window, power and link allow. TT&amp;C housekeeping always goes first.</p>
+<div class="g"><label>Link rate (B/s) <input id="rate" type="number" value="300"></label><label>Link quality (%) <input id="qual" type="number" value="70" min="10" max="100"></label><label>Pass window (s) <input id="win" type="number" value="120"></label><label>Energy budget (J) <input id="en" type="number" value="45"></label></div>
+<button class="a" id="run">Run pass</button>
+<h3>RF slots</h3><div id="slots" class="slots"></div><div id="stats" class="stats"></div><div id="flow" class="lg"></div></section>
+<section><h2>Link budget</h2><p class="mu">Enter a formula in dB. A margin under 5 dB over a -120 dBm receiver limits the pass to TT&amp;C.</p>
+<input id="expr" value="Pt+Gt+Gr-Lp-Ln"><input id="vars" value="Pt=27,Gt=3,Gr=12,Lp=145,Ln=2"><button class="a" id="bud">Evaluate</button><div id="budOut" class="msg"></div></section>
+<section><h2>Subsystem health</h2><p class="mu">Select a subsystem to mark it failed. Reachability from the antenna decides which radio modes still work.</p><div id="nodes"></div><div id="usable" class="msg"></div></section>
+<section><h2>Downlink queue</h2><select id="pm"><option>TT&amp;C</option><option>SSTV</option><option>Codec2</option><option>M17</option></select><input id="ps" type="number" placeholder="size in bytes (blank = auto)"><button class="a" id="addp">Add packet</button><div class="tb"><table id="pk"></table></div></section>
+<section><h2>Command console</h2><p class="mu">Commands are looked up in a hash dictionary.</p><input id="cmd" placeholder="e.g. SAFE_MODE"><button class="a" id="send">Send</button><div id="cmdOut" class="msg"></div><div id="cmds"></div><p class="mu" id="dictInfo"></p></section>
+<section class="wide"><h2>Packet archive</h2><label>Sort by <select id="ak"><option>size</option><option>pri</option><option>id</option></select></label><label>Method <select id="aa"><option>quick</option><option>merge</option><option>insertion</option><option>bubble</option></select></label><button class="a" id="sort">Sort</button><input id="fid" type="number" placeholder="packet id" style="width:110px"><button class="a" id="find">Find by id</button><div id="arOut" class="msg"></div><div class="tb"><table id="ar"></table></div></section>
+<section class="wide"><h2>Mission log</h2><div id="log" class="lg"></div></section>
+</main><script src="app.js"></script></body></html>
